@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getLessons } from '../../lib/lessons.js';
+const lessons = await getLessons();
+---
+<Base title="SQL course" description={`A free SQL course in ${lessons.length} short lessons: filtering, grouping, joins, window functions and a final project, all about one small tea shop.`}>
+  <div class="wrap">
+    <header><h1>SQL, from zero</h1><p>Work through these in order. Each one uses what you learned before it.</p><p class="count" id="count" hidden></p></header>
+    <ol>{lessons.map(l => <li data-id={l.id}><a href={`/sql/${l.id}/`}><b>{l.data.number}</b><span><strong>{l.data.title}</strong><small>{l.data.learn}</small></span><em hidden>Done</em></a></li>)}</ol>
+    <aside><div><h2>Keep the basics beside you</h2><p>The queries you'll use most, on one printable page.</p></div><a class="btn" href="https://dattatraydagale.com/downloads/sql-cheat-sheet.pdf">Open the cheat sheet</a></aside>
+  </div>
+</Base>
+<script>
+  import { done } from '../../lib/progress.js';
+  const rows = [...document.querySelectorAll<HTMLElement>('li[data-id]')], mine = new Set(done());
+  const finished = rows.filter(r => mine.has(r.dataset.id!));
+  finished.forEach(r => { r.classList.add('done'); r.querySelector('em')!.hidden = false; });
+  if (finished.length) { const c = document.getElementById('count')!; c.hidden = false; c.textContent = finished.length === rows.length ? 'You have finished the whole course. Well done!' : `You have finished ${finished.length} of ${rows.length} lessons.`; }
+  if (finished.length) rows.find(r => !mine.has(r.dataset.id!))?.classList.add('now');
+</script>
+<style>
+  header { padding-block: clamp(32px, 5vw, 68px) clamp(24px, 3vw, 40px); } h1 { font-size: clamp(44px, 7vw, 96px); } header p { font-size: clamp(18px, 1.7vw, 21px); color: var(--soft); margin-top: 18px; } header .count { color: var(--blue); font-weight: 600; }
+  ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: clamp(28px, 4vw, 64px); } li { break-inside: avoid; border-top: 2px solid var(--ink); }
+  li a { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 16px 8px 18px 0; min-height: 92px; text-decoration: none; } li a:hover strong { color: var(--blue); } b { font-size: 38px; line-height: 1; font-weight: 800; letter-spacing: -.04em; color: var(--blue); } strong { display: block; font-size: 20px; line-height: 1.25; letter-spacing: -.015em; } small { display: block; font-size: 15.5px; color: var(--soft); margin-top: 3px; }
+  em { font-style: normal; font-size: 14px; font-weight: 600; background: var(--tile); border-radius: 7px; padding: 3px 10px; } .done b { color: var(--soft); } .now { background: var(--yellow); } .now a { padding-left: 14px; } .now small, .now b { color: var(--ink); }
+  aside { margin-block: clamp(40px, 5vw, 64px) 28px; background: var(--tile); border-radius: 22px; padding: clamp(24px, 3vw, 38px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; } h2 { font-size: 27px; line-height: 1.2; letter-spacing: -.025em; } aside p { margin-top: 6px; color: var(--soft); }
+  @media (max-width: 860px) { ol { columns: 1; } }
+</style>

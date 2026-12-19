@@ -1,0 +1,16 @@
+:root { color-scheme: light; --ink: #121629; --blue: #2F4BFF; --yellow: #FFD43B; --tile: #F1F2F6; --soft: #565C73; --line: #D5D8E4; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #fff; color: var(--ink); font: 17px/1.55 'Onest Variable', system-ui, sans-serif; }
+main { flex: 1; } h1, h2, h3, p { margin: 0; } a { color: inherit; } button { font: inherit; color: inherit; cursor: pointer; }
+h1 { font-weight: 800; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; background: var(--ink); color: #fff; font-weight: 600; padding: 10px 22px; border: 0; border-radius: 12px; text-decoration: none; } .btn:hover { background: var(--blue); }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 12px; z-index: 9; background: var(--ink); color: #fff; padding: 10px 16px; }
+
+/* Code and the table it produces sit together as one block. */
+pre { margin: 0; padding: 20px 22px; border-radius: 16px; overflow-x: auto; font: 15.5px/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--ink) !important; } pre:has(+ .result) { border-radius: 16px 16px 0 0; }
+.result { overflow-x: auto; background: var(--tile); border-radius: 16px; padding: 12px 22px 16px; } pre + .result { border-radius: 0 0 16px 16px; } .result + .result { margin-top: 8px; }
+.result table { border-collapse: collapse; font-size: 15.5px; line-height: 1.4; font-variant-numeric: tabular-nums; } .result caption { text-align: left; color: var(--soft); font-size: 14px; padding-bottom: 4px; }
+.result th, .result td { text-align: left; padding: 7px 28px 7px 0; border-bottom: 1px solid var(--line); white-space: nowrap; } .result tr:last-child td { border-bottom: 0; } .result th { font-weight: 600; border-color: var(--ink); } .null { color: var(--soft); font-style: italic; }
+@media (max-width: 560px) { .wrap { width: calc(100% - 32px); } body { font-size: 16.5px; } pre { padding: 16px; font-size: 14px; } .result { padding: 10px 16px 12px; } .result th, .result td { padding-right: 20px; } }

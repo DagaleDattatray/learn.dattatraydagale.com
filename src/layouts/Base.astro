@@ -1,0 +1,28 @@
+---
+import '@fontsource-variable/onest/index.css';
+import '../styles/global.css';
+const { title, description, noindex } = Astro.props;
+const full = title ? `${title} | Learn with Dattatray` : 'Learn with Dattatray | Free data courses in plain words';
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{full}</title><meta name="description" content={description}>
+    {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="Learn with Dattatray"><meta property="og:title" content={title ?? 'Learn with Dattatray'}><meta property="og:description" content={description}><meta property="og:url" content={url}>
+    <meta property="og:image" content={new URL('/cover.jpg', Astro.site)}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A short SQL query and the table it returns"><meta name="twitter:card" content="summary_large_image">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar"><div class="wrap"><a class="name" href="/">Learn <span>with Dattatray</span></a><nav aria-label="Main"><a href="/sql/">SQL course</a></nav></div></header>
+    <main id="main"><slot /></main>
+    <footer class="wrap"><span>Made by <a href="https://dattatraydagale.com/">Dattatray Dagale</a></span><span>No sign-up, ads or tracking. Your progress is saved only in this browser.</span></footer>
+  </body>
+</html>
+<style>
+  .bar { border-bottom: 1px solid var(--line); } .bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 64px; } .bar a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; } .name { gap: .3em; font-size: 19px; } .name span { color: var(--blue); } .bar a:hover { color: var(--blue); }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; padding-block: 28px; color: var(--soft); font-size: 15px; } footer a { text-underline-offset: 4px; }
+</style>
