@@ -1,9 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getLessons } from '../../lib/lessons.js';
+import { me } from '../../lib/schema.js';
 const lessons = await getLessons();
+const description = `A free SQL course in ${lessons.length} short lessons: filtering, grouping, joins, window functions and a final project, all about one small tea shop.`;
+const url = new URL('/sql/', Astro.site);
+const schema = [{
+  '@type': 'Course', '@id': `${url}#course`, name: 'SQL, from zero', description, url, inLanguage: 'en', educationalLevel: 'Beginner', isAccessibleForFree: true, author: me, provider: me,
+  offers: { '@type': 'Offer', category: 'Free', price: 0, priceCurrency: 'INR' },
+  hasPart: lessons.map(l => ({ '@type': 'LearningResource', '@id': `${new URL(`/sql/${l.id}/`, Astro.site)}#lesson`, name: l.data.title, url: new URL(`/sql/${l.id}/`, Astro.site), position: l.data.number })),
+}];
 ---
-<Base title="SQL course" description={`A free SQL course in ${lessons.length} short lessons: filtering, grouping, joins, window functions and a final project, all about one small tea shop.`}>
+<Base title="SQL course" description={description} schema={schema}>
   <div class="wrap">
     <header><h1>SQL, from zero</h1><p>Work through these in order. Each one uses what you learned before it.</p><p class="count" id="count" hidden></p></header>
     <ol>{lessons.map(l => <li data-id={l.id}><a href={`/sql/${l.id}/`}><b>{l.data.number}</b><span><strong>{l.data.title}</strong><small>{l.data.learn}</small></span><em hidden>Done</em></a></li>)}</ol>

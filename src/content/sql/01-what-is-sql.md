@@ -25,9 +25,12 @@ PostgreSQL, MySQL, SQLite and SQL Server are all databases that understand SQL. 
 
 ## How this course works
 
-Every lesson uses the same small tea shop. The results under the queries are real: they come from running the query on the shop's data.
+Every lesson uses the same small tea shop, and you can practise right on the page.
 
-You can follow along without installing anything. If you want to type the queries yourself, [DB Browser for SQLite](https://sqlitebrowser.org/) is free.
+- Press **Change and run this** under a query, edit it and see the new result. Try it on the query above: change 200 to 300.
+- In a **Your turn** box, write your own SQL and check your answer.
+
+You can't break anything. Every run starts with a fresh copy of the shop, inside your own browser. If you'd like to use your own data later, [DB Browser for SQLite](https://sqlitebrowser.org/) is free.
 
 ```quiz
 What is a query?

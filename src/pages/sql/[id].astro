@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { getLessons } from '../../lib/lessons.js';
+import { me, trail } from '../../lib/schema.js';
 import { openShop, run, table } from '../../lib/run-sql.js';
 export async function getStaticPaths() {
   const all = await getLessons();
@@ -10,8 +11,13 @@ export async function getStaticPaths() {
 const { lesson, all, before, next } = Astro.props;
 const { Content } = await render(lesson);
 const db = openShop(), shop = ['customers', 'products', 'orders'].map(t => table(run(db, `SELECT * FROM ${t}`)[0], t));
+const page = new URL(`/sql/${lesson.id}/`, Astro.site), course = new URL('/sql/', Astro.site);
+const schema = [
+  { '@type': 'LearningResource', '@id': `${page}#lesson`, name: lesson.data.title, description: lesson.data.description, url: page, position: lesson.data.number, learningResourceType: 'Lesson', educationalLevel: 'Beginner', teaches: lesson.data.learn, inLanguage: 'en', isAccessibleForFree: true, author: me, isPartOf: { '@id': `${course}#course` } },
+  trail(['SQL course', course], [lesson.data.title, page]),
+];
 ---
-<Base title={`${lesson.data.title} | SQL lesson ${lesson.data.number}`} description={lesson.data.description}>
+<Base title={`${lesson.data.title} | SQL lesson ${lesson.data.number}`} description={lesson.data.description} schema={schema}>
   <div class="wrap cols">
     <nav class="list" aria-label="Lessons"><a class="up" href="/sql/">All lessons</a><ol>{all.map(l => <li><a href={`/sql/${l.id}/`} data-id={l.id} aria-current={l.id === lesson.id ? 'page' : undefined}><span>{l.data.number}</span>{l.data.title}</a></li>)}</ol></nav>
     <article data-id={lesson.id}>
@@ -28,6 +34,8 @@ const db = openShop(), shop = ['customers', 'products', 'orders'].map(t => table
 </Base>
 <script>
   import { done, setDone } from '../../lib/progress.js';
+  import { practice } from '../../lib/practice.js';
+  practice();
   const id = document.querySelector<HTMLElement>('article')!.dataset.id!, mark = document.querySelector<HTMLButtonElement>('.mark')!;
   const links = [...document.querySelectorAll<HTMLElement>('.list a[data-id]')];
   function show() {
@@ -61,7 +69,13 @@ const db = openShop(), shop = ['customers', 'products', 'orders'].map(t => table
   .text :global(.quiz), .text :global(.try) { border-radius: 18px; padding: 22px 24px; margin-top: 2em; } .text :global(.quiz) { background: var(--tile); } .text :global(.try) { border: 2px solid var(--ink); } .text :global(.try + .try) { margin-top: 14px; } .text :global(.label) { font-size: 15px; font-weight: 600; color: var(--blue); } .text :global(.label + p) { font-weight: 600; margin-top: 4px; }
   .text :global(.quiz div) { display: grid; gap: 8px; margin-top: 14px; } .text :global(.quiz button) { text-align: left; min-height: 48px; padding: 10px 16px; background: #fff; border: 2px solid var(--line); border-radius: 12px; line-height: 1.4; } .text :global(.quiz button:hover) { border-color: var(--ink); } .text :global(.quiz .yes) { background: var(--blue); border-color: var(--blue); color: #fff; } .text :global(.quiz .yes code) { background: rgb(255 255 255 / .18); } .text :global(.quiz .no) { border-color: var(--ink); text-decoration: line-through; } .text :global(.why:not(:empty)) { margin-top: 14px; }
   .text :global(.try summary) { cursor: pointer; min-height: 44px; display: flex; align-items: center; margin-top: 6px; font-weight: 600; color: var(--blue); text-decoration: underline; text-underline-offset: 5px; } .text :global(.try pre) { margin-top: 8px; }
+  .text :global(.live > .result), .text :global(.live > .bar) { margin-top: 0; } .text :global(.live pre) { border-radius: 16px 16px 0 0; } .text :global(.live > .bar) { background: var(--ink); padding: 5px 22px 18px; margin-top: -1px; } .text :global(.bar + .result) { border-radius: 0 0 16px 16px; }
+  .text :global(.bar) { display: flex; flex-wrap: wrap; gap: 10px; } .text :global(.bar button) { min-height: 44px; padding: 8px 18px; border-radius: 10px; font-size: 16px; font-weight: 600; } .text :global(.open) { background: none; color: #fff; border: 2px solid #7C84A3; } .text :global(.open:hover) { border-color: var(--yellow); color: var(--yellow); }
+  .text :global(.editor) { background: var(--ink); border-radius: 16px; overflow: hidden; } .text :global(.try .editor) { margin-top: 16px; } .text :global(textarea) { display: block; width: 100%; padding: 20px 22px; background: none; color: #fff; border: 0; resize: vertical; white-space: pre-wrap; overflow-wrap: anywhere; font: 16px/1.6 ui-monospace, Menlo, Consolas, monospace; } .text :global(textarea::placeholder) { color: #A9AFC6; opacity: 1; } .text :global(textarea:focus-visible) { outline: 3px solid var(--yellow); outline-offset: -3px; border-radius: 16px 16px 0 0; }
+  .text :global(.editor .bar) { padding: 4px 22px 18px; } .text :global(.go) { background: var(--yellow); color: var(--ink); border: 0; } .text :global(.go:hover) { background: #fff; } .text :global(.reset) { background: none; border: 0; color: #fff; text-decoration: underline; text-underline-offset: 5px; } .text :global(.editor button:focus-visible) { outline-color: #fff; }
+  .text :global(.note:empty) { display: none; } .text :global(.note) { padding: 14px 22px; background: #fff; border: 2px solid var(--ink); border-bottom: 0; font-size: 17px; font-weight: 600; line-height: 1.45; } .text :global(.note:last-child), .text :global(.note:has(+ .out:empty)) { border-bottom: 2px solid var(--ink); border-radius: 0 0 16px 16px; } .text :global(.note.yes) { background: var(--blue); color: #fff; border-color: var(--blue); } .text :global(.note.no) { background: #FFF4C7; }
+  .text :global(.out .result) { border-radius: 0; margin: 0; } .text :global(.needs) { font-size: 16px; color: var(--soft); margin-top: 6px; } .text :global(.needs code) { color: var(--ink); }
   .end { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; padding-top: 28px; border-top: 2px solid var(--ink); } .mark { min-height: 48px; padding: 10px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; font-weight: 600; } .mark[aria-pressed=true] { background: var(--yellow); } .back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; color: var(--soft); text-underline-offset: 4px; }
   @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } .list ol { display: none; } .list { position: static; } .list .up { padding: 0; min-height: 44px; } .cols { gap: 8px; padding-top: 12px; } }
-  @media (max-width: 560px) { .text { font-size: 17px; } .text :global(.quiz), .text :global(.try) { padding: 18px 16px; } }
+  @media (max-width: 560px) { .text { font-size: 17px; } .text :global(.quiz), .text :global(.try) { padding: 18px 16px; } .text :global(textarea) { padding: 16px; } .text :global(.live > .bar), .text :global(.editor .bar) { padding-inline: 16px; } }
 </style>

@@ -13,7 +13,7 @@ GROUP BY c.id, c.name
 ORDER BY items DESC, c.name;`;
 const result = table(run(openShop(), query)[0], 'What the database sends back');
 ---
-<Base description={`Free data courses in plain words. Start with SQL: ${lessons.length} short lessons about one small tea shop, with real results and practice tasks.`}>
+<Base description={`Free data courses in plain words. Start with SQL: ${lessons.length} short lessons about one small tea shop, that you can run and change on the page.`}>
   <section class="hero"><div class="wrap">
     <div><h1>Ask data a question. Get an answer.</h1><p>Learn SQL from zero in {lessons.length} short lessons. It's free, in plain words, and there's nothing to install.</p>
       <div class="go"><a class="btn" id="go" data-all={lessons.map(l => l.id).join()} href={`/sql/${lessons[0].id}/`}>Start lesson 1</a><a class="all" href="/sql/">See all lessons</a></div></div>
@@ -21,8 +21,8 @@ const result = table(run(openShop(), query)[0], 'What the database sends back');
   </div></section>
   <section class="wrap how"><h2>How the course works</h2><div>
     <div><h3>One small tea shop</h3><p>Every lesson uses the same customers, products and orders, so you learn SQL and not a new example each time.</p></div>
-    <div><h3>Real results</h3><p>The table under each query comes from running that exact query on the shop's data.</p></div>
-    <div><h3>You do the last part</h3><p>Lessons end with a quick check or a task. The course ends with a report for the shop's owner.</p></div>
+    <div><h3>Run it on the page</h3><p>Change any query and see the new result. You can't break the shop, because every run starts with a fresh copy.</p></div>
+    <div><h3>You do the last part</h3><p>Write your own SQL and check your answer. The course ends with a report for the shop's owner.</p></div>
   </div></section>
   <section class="wrap next"><h2>More courses are on the way</h2><p>Python, Power BI, Tableau, statistics and financial markets will be added one at a time.</p></section>
 </Base>
